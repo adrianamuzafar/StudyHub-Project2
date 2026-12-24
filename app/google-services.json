@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "281666257521",
+    "project_id": "studyhub-project2",
+    "storage_bucket": "studyhub-project2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:281666257521:android:33aad425d63387c40151d0",
+        "android_client_info": {
+          "package_name": "com.example.a211023_adriana_norizal_lab1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBmd-1WRf58tFDjUJjtw1x5_oNt_-FO0is"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
