@@ -76,15 +76,6 @@ The Study Camera screen launches the Android camera app using `ActivityResultCon
 - Firebase BoM + Cloud Firestore
 - Existing Room and Jetpack Compose dependencies
 
-## Notes
-
-- The project keeps the existing application package and Room data model to preserve Project 1 / Lab 5 work.
-- Student profile values are still in ViewModel state; Room is used for study activities.
-- The API and camera features can be tested without Firebase configuration.
-- Firebase requires a project-specific `google-services.json` file; this is intentionally not included in the ZIP.
 
 
 
-## Naming convention reminder
-
-The guideline requires `MatricNo_Name_Instructor_Project2` for the GitHub repository and e-Portfolio title. Add your instructor's name to that convention when you create those submission items.
