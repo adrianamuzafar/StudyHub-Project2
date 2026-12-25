@@ -5,34 +5,28 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.material3.Text
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedTextField
 import com.example.a211023_adriana_norizal_lab1.ui.theme.AppTheme
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import com.example.a211023_adriana_norizal_lab1.StudyHubNavigation
-
 
 private val Green = Color(0xFF36764A)
 private val LightGreen = Color(0xFFE5F0E5)
@@ -67,21 +61,21 @@ fun StudyHubHome(
     var searchText by remember { mutableStateOf("") }
     var searchResult by remember { mutableStateOf("") }
     var isProgressExpanded by remember { mutableStateOf(false) }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Background)
-            .padding(
-                horizontal = 20.dp,
-                vertical = 16.dp
-            )
+            .padding(horizontal = 20.dp, vertical = 16.dp)
             .padding(top = 24.dp)
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+
         Column(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+
             // Header
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -95,6 +89,7 @@ fun StudyHubHome(
                         fontWeight = FontWeight.Bold,
                         color = Green
                     )
+
                     Text(
                         text = "LEARN • GROW • ACHIEVE",
                         fontSize = 12.sp,
@@ -124,12 +119,15 @@ fun StudyHubHome(
                     fontWeight = FontWeight.Bold,
                     color = DarkText
                 )
+
                 Text(
                     text = "Your learning journey starts here.",
                     fontSize = 15.sp,
                     fontStyle = FontStyle.Normal,
                     color = GreyText
                 )
+
+                // Search subjects
                 OutlinedTextField(
                     value = searchText,
                     onValueChange = { searchText = it },
@@ -158,6 +156,7 @@ fun StudyHubHome(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
+                // Student profile
                 Button(
                     onClick = onProfileClick,
                     modifier = Modifier.fillMaxWidth()
@@ -167,6 +166,7 @@ fun StudyHubHome(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
+                // Add study activity
                 Button(
                     onClick = onAddActivityClick,
                     modifier = Modifier.fillMaxWidth()
@@ -176,6 +176,7 @@ fun StudyHubHome(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
+                // My study plan
                 Button(
                     onClick = onMyStudyPlanClick,
                     modifier = Modifier.fillMaxWidth()
@@ -183,22 +184,29 @@ fun StudyHubHome(
                     Text("📋 My Study Plan")
                 }
 
-                Text(
-                    text = "Project 2 Features",
-                    fontSize = 19.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Green
-                )
-                Button(onClick = onResourcesClick, modifier = Modifier.fillMaxWidth()) {
-                    Text("📚 Learning Resources (API)")
-                }
-                Button(onClick = onCommunityClick, modifier = Modifier.fillMaxWidth()) {
-                    Text("👥 Study Community (Firebase)")
-                }
-                Button(onClick = onScannerClick, modifier = Modifier.fillMaxWidth()) {
-                    Text("📷 Study Camera (Sensor)")
+                // Learning resources
+                Button(
+                    onClick = onResourcesClick,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("📚 Learning Resources")
                 }
 
+                // Study community
+                Button(
+                    onClick = onCommunityClick,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("👥 Study Community")
+                }
+
+                // Study camera
+                Button(
+                    onClick = onScannerClick,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("📷 Study Camera")
+                }
 
                 if (searchResult.isNotEmpty()) {
                     Text(
@@ -208,8 +216,6 @@ fun StudyHubHome(
                         fontWeight = FontWeight.Medium
                     )
                 }
-
-
             }
 
             // Study streak
@@ -231,6 +237,7 @@ fun StudyHubHome(
                         fontWeight = FontWeight.Bold,
                         color = Green
                     )
+
                     Text(
                         text = "0 days — start learning today!",
                         fontSize = 13.sp,
@@ -238,6 +245,7 @@ fun StudyHubHome(
                     )
                 }
             }
+
             // Learning progress
             Card(
                 modifier = Modifier
@@ -270,8 +278,18 @@ fun StudyHubHome(
                             .padding(top = 8.dp),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text("Overall progress", fontSize = 13.sp, color = GreyText)
-                        Text("0%", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Green)
+                        Text(
+                            "Overall progress",
+                            fontSize = 13.sp,
+                            color = GreyText
+                        )
+
+                        Text(
+                            "0%",
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Green
+                        )
                     }
 
                     Box(
@@ -279,7 +297,10 @@ fun StudyHubHome(
                             .fillMaxWidth()
                             .padding(top = 8.dp)
                             .height(10.dp)
-                            .background(LightGreen, RoundedCornerShape(50.dp))
+                            .background(
+                                LightGreen,
+                                RoundedCornerShape(50.dp)
+                            )
                     )
 
                     Text(
@@ -290,8 +311,10 @@ fun StudyHubHome(
                     )
                 }
             }
+
             Spacer(modifier = Modifier.height(8.dp))
 
+            // Daily motivation
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -364,11 +387,16 @@ fun StudyHubHome(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 SubjectCard(
-                    "🔢", "Mathematics", "Practice & solve",
+                    "🔢",
+                    "Mathematics",
+                    "Practice & solve",
                     Modifier.weight(1f)
                 )
+
                 SubjectCard(
-                    "🧪", "Science", "Discover & learn",
+                    "🧪",
+                    "Science",
+                    "Discover & learn",
                     Modifier.weight(1f)
                 )
             }
@@ -379,11 +407,16 @@ fun StudyHubHome(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 SubjectCard(
-                    "📚", "English", "Read & write",
+                    "📚",
+                    "English",
+                    "Read & write",
                     Modifier.weight(1f)
                 )
+
                 SubjectCard(
-                    "🏛️", "History", "Explore the past",
+                    "🏛️",
+                    "History",
+                    "Explore the past",
                     Modifier.weight(1f)
                 )
             }
